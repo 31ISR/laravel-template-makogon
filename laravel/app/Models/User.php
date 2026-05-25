@@ -35,4 +35,12 @@ class User extends Authenticatable
     public function isAdmin() : bool {
         return $this->role === 'admin';
     }
+
+    public function tasks(){
+        return $this->hasMany(Task::class);
+    }
+
+    public function categories(){
+        return $this->hasMany(Category::class);
+    }
 }
